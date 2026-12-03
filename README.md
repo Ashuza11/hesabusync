@@ -51,19 +51,13 @@ authoritative state.
 
 ## Planned architecture
 
-The initial product will be a modular Python monolith:
+The target product architecture is a modular Python monolith:
 
-```text
-local simulator or API
-        |
-application use cases
-        |
-deterministic domain services
-        |
-repository interfaces
-        |
-SQLite initially / PostgreSQL later
-```
+![HesabuSync target architecture](docs/assets/architecture.svg)
+
+The diagram shows the target components, which will be introduced incrementally.
+The current milestone remains a local deterministic foundation using SQLite;
+PostgreSQL and AI orchestration are planned for later milestones.
 
 AI extraction, WhatsApp, and UI components will be adapters around this core.
 They must not own financial logic. See [architecture](docs/architecture.md) for
